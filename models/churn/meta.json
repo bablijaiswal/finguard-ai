@@ -1,0 +1,352 @@
+{
+  "task": "churn",
+  "target": "churn",
+  "imbalance": "smote",
+  "tuned": false,
+  "n_rows": 6000,
+  "n_train": 4800,
+  "n_test": 1200,
+  "class_balance": {
+    "0": 5061,
+    "1": 939
+  },
+  "best_model": "Logistic Regression",
+  "raw_columns": [
+    "age",
+    "tenure_months",
+    "monthly_charges",
+    "total_charges",
+    "num_products",
+    "txn_count_3m",
+    "txn_count_prev3m",
+    "avg_txn_value",
+    "support_calls",
+    "late_payments",
+    "credit_score",
+    "balance",
+    "gender",
+    "region",
+    "plan_type",
+    "autopay"
+  ],
+  "reference": {
+    "age": 42.0,
+    "tenure_months": 22.0,
+    "monthly_charges": 50.37,
+    "total_charges": 996.29,
+    "num_products": 3.0,
+    "txn_count_3m": 41.0,
+    "txn_count_prev3m": 41.0,
+    "avg_txn_value": 51.22,
+    "support_calls": 1.0,
+    "late_payments": 0.0,
+    "credit_score": 670.0,
+    "balance": 14962.81,
+    "gender": "Female",
+    "region": "East",
+    "plan_type": "Basic",
+    "autopay": "Yes"
+  },
+  "models": {
+    "Logistic Regression": {
+      "file": "logistic_regression.joblib",
+      "metrics": {
+        "accuracy": 0.76,
+        "precision": 0.375,
+        "recall": 0.7978723404255319,
+        "f1": 0.5102040816326531,
+        "roc_auc": 0.8495816163484988,
+        "pr_auc": 0.5349247422892699,
+        "confusion_matrix": [
+          [
+            762,
+            250
+          ],
+          [
+            38,
+            150
+          ]
+        ]
+      },
+      "cv_roc_auc": 0.8541363381738506,
+      "best_params": {},
+      "importance": [
+        {
+          "feature": "tenure_months",
+          "importance": 0.09068753681873526,
+          "signed": -0.9334708679723114
+        },
+        {
+          "feature": "plan_type_Premium",
+          "importance": 0.08793098460162174,
+          "signed": -0.9050969449285844
+        },
+        {
+          "feature": "activity_change",
+          "importance": 0.0836658474614821,
+          "signed": -0.861194757176093
+        },
+        {
+          "feature": "txn_count_3m",
+          "importance": 0.07555017489142662,
+          "signed": -0.7776579870321312
+        },
+        {
+          "feature": "plan_type_Basic",
+          "importance": 0.06663493097621735,
+          "signed": 0.6858910169759327
+        },
+        {
+          "feature": "monthly_charges",
+          "importance": 0.061697210599864646,
+          "signed": 0.6350657515954058
+        },
+        {
+          "feature": "support_calls",
+          "importance": 0.048351501373550584,
+          "signed": 0.49769482707582186
+        },
+        {
+          "feature": "autopay_Yes",
+          "importance": 0.04777233454556699,
+          "signed": -0.4917333093129209
+        },
+        {
+          "feature": "credit_score",
+          "importance": 0.045606961899450675,
+          "signed": -0.4694445543818673
+        },
+        {
+          "feature": "tenure_group_Loyal",
+          "importance": 0.03962409823494994,
+          "signed": -0.4078613519510375
+        },
+        {
+          "feature": "late_payments",
+          "importance": 0.032853985845256874,
+          "signed": 0.33817478960335123
+        },
+        {
+          "feature": "txn_count_prev3m",
+          "importance": 0.032407346622446424,
+          "signed": 0.333577413628517
+        },
+        {
+          "feature": "region_South",
+          "importance": 0.031095932775560386,
+          "signed": -0.320078683098759
+        },
+        {
+          "feature": "txn_value_3m",
+          "importance": 0.03032316321181641,
+          "signed": 0.31212436103074964
+        },
+        {
+          "feature": "tenure_group_Mid",
+          "importance": 0.026291669490343186,
+          "signed": -0.27062712695182084
+        }
+      ]
+    },
+    "Decision Tree": {
+      "file": "decision_tree.joblib",
+      "metrics": {
+        "accuracy": 0.7691666666666667,
+        "precision": 0.35691318327974275,
+        "recall": 0.5904255319148937,
+        "f1": 0.44488977955911824,
+        "roc_auc": 0.7642387099487007,
+        "pr_auc": 0.3605100326348315,
+        "confusion_matrix": [
+          [
+            812,
+            200
+          ],
+          [
+            77,
+            111
+          ]
+        ]
+      },
+      "cv_roc_auc": 0.7931199970341561,
+      "best_params": {},
+      "importance": [
+        {
+          "feature": "txn_count_3m",
+          "importance": 0.36048435718624333,
+          "signed": 0.3604843571862434
+        },
+        {
+          "feature": "tenure_group_New",
+          "importance": 0.2087437445101966,
+          "signed": 0.20874374451019664
+        },
+        {
+          "feature": "tenure_group_Loyal",
+          "importance": 0.15134869102108348,
+          "signed": 0.1513486910210835
+        },
+        {
+          "feature": "support_calls",
+          "importance": 0.07226409924370793,
+          "signed": 0.07226409924370794
+        },
+        {
+          "feature": "activity_change",
+          "importance": 0.053553203769989954,
+          "signed": 0.05355320376998997
+        },
+        {
+          "feature": "tenure_group_Mid",
+          "importance": 0.05039569023920546,
+          "signed": 0.050395690239205475
+        },
+        {
+          "feature": "warning_flags",
+          "importance": 0.04133772614327623,
+          "signed": 0.041337726143276236
+        },
+        {
+          "feature": "late_payments",
+          "importance": 0.033803295281119076,
+          "signed": 0.03380329528111908
+        },
+        {
+          "feature": "credit_score",
+          "importance": 0.020007235137535655,
+          "signed": 0.020007235137535658
+        },
+        {
+          "feature": "txn_value_3m",
+          "importance": 0.003582148404052887,
+          "signed": 0.0035821484040528878
+        },
+        {
+          "feature": "total_charges",
+          "importance": 0.0033823934824546978,
+          "signed": 0.0033823934824546986
+        },
+        {
+          "feature": "txn_count_prev3m",
+          "importance": 0.0010974155811346756,
+          "signed": 0.0010974155811346758
+        },
+        {
+          "feature": "age",
+          "importance": 0.0,
+          "signed": 0.0
+        },
+        {
+          "feature": "tenure_months",
+          "importance": 0.0,
+          "signed": 0.0
+        },
+        {
+          "feature": "monthly_charges",
+          "importance": 0.0,
+          "signed": 0.0
+        }
+      ]
+    },
+    "Gradient Boosting": {
+      "file": "gradient_boosting.joblib",
+      "metrics": {
+        "accuracy": 0.855,
+        "precision": 0.54375,
+        "recall": 0.4627659574468085,
+        "f1": 0.5,
+        "roc_auc": 0.8457867294592549,
+        "pr_auc": 0.51969282779465,
+        "confusion_matrix": [
+          [
+            939,
+            73
+          ],
+          [
+            101,
+            87
+          ]
+        ]
+      },
+      "cv_roc_auc": 0.847522716413881,
+      "best_params": {},
+      "importance": [
+        {
+          "feature": "activity_change",
+          "importance": 0.1866308119474003,
+          "signed": 0.1866308119474003
+        },
+        {
+          "feature": "tenure_group_New",
+          "importance": 0.11829544813171822,
+          "signed": 0.11829544813171822
+        },
+        {
+          "feature": "txn_count_3m",
+          "importance": 0.11766332705348805,
+          "signed": 0.11766332705348805
+        },
+        {
+          "feature": "support_calls",
+          "importance": 0.11064556299889762,
+          "signed": 0.11064556299889762
+        },
+        {
+          "feature": "tenure_group_Loyal",
+          "importance": 0.08309409533981044,
+          "signed": 0.08309409533981044
+        },
+        {
+          "feature": "num_products",
+          "importance": 0.07462524033611577,
+          "signed": 0.07462524033611577
+        },
+        {
+          "feature": "warning_flags",
+          "importance": 0.055408017057889655,
+          "signed": 0.055408017057889655
+        },
+        {
+          "feature": "late_payments",
+          "importance": 0.048267446737749194,
+          "signed": 0.048267446737749194
+        },
+        {
+          "feature": "region_South",
+          "importance": 0.036376761424665914,
+          "signed": 0.036376761424665914
+        },
+        {
+          "feature": "tenure_months",
+          "importance": 0.030025004673176734,
+          "signed": 0.030025004673176734
+        },
+        {
+          "feature": "credit_score",
+          "importance": 0.02377933635753653,
+          "signed": 0.02377933635753653
+        },
+        {
+          "feature": "tenure_group_Mid",
+          "importance": 0.020406796360466193,
+          "signed": 0.020406796360466193
+        },
+        {
+          "feature": "region_West",
+          "importance": 0.014475084473686992,
+          "signed": 0.014475084473686992
+        },
+        {
+          "feature": "region_North",
+          "importance": 0.012241583802404666,
+          "signed": 0.012241583802404666
+        },
+        {
+          "feature": "txn_count_prev3m",
+          "importance": 0.010443379442810149,
+          "signed": 0.010443379442810149
+        }
+      ]
+    }
+  }
+}

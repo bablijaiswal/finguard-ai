@@ -1,0 +1,346 @@
+{
+  "task": "credit",
+  "target": "default",
+  "imbalance": "smote",
+  "tuned": false,
+  "n_rows": 6000,
+  "n_train": 4800,
+  "n_test": 1200,
+  "class_balance": {
+    "0": 5466,
+    "1": 534
+  },
+  "best_model": "Logistic Regression",
+  "raw_columns": [
+    "age",
+    "income",
+    "loan_amount",
+    "loan_term_months",
+    "interest_rate",
+    "credit_utilization",
+    "num_open_accounts",
+    "past_delinquencies",
+    "credit_history_years",
+    "existing_monthly_debt",
+    "employment_type",
+    "home_ownership",
+    "loan_purpose"
+  ],
+  "reference": {
+    "age": 38.0,
+    "income": 55007.0,
+    "loan_amount": 14756.5,
+    "loan_term_months": 36.0,
+    "interest_rate": 12.05,
+    "credit_utilization": 0.419,
+    "num_open_accounts": 6.0,
+    "past_delinquencies": 0.0,
+    "credit_history_years": 9.7,
+    "existing_monthly_debt": 874.5,
+    "employment_type": "Salaried",
+    "home_ownership": "Rent",
+    "loan_purpose": "Medical"
+  },
+  "models": {
+    "Logistic Regression": {
+      "file": "logistic_regression.joblib",
+      "metrics": {
+        "accuracy": 0.8733333333333333,
+        "precision": 0.3991031390134529,
+        "recall": 0.8317757009345794,
+        "f1": 0.5393939393939394,
+        "roc_auc": 0.9232841104394148,
+        "pr_auc": 0.7034743515220369,
+        "confusion_matrix": [
+          [
+            959,
+            134
+          ],
+          [
+            18,
+            89
+          ]
+        ]
+      },
+      "cv_roc_auc": 0.9024069897577466,
+      "best_params": {},
+      "importance": [
+        {
+          "feature": "debt_to_income",
+          "importance": 0.11890032116853204,
+          "signed": 1.3785006201434509
+        },
+        {
+          "feature": "employment_type_Unemployed",
+          "importance": 0.08362110204262094,
+          "signed": 0.969482166994679
+        },
+        {
+          "feature": "credit_history_years",
+          "importance": 0.07831016840445443,
+          "signed": -0.9079085291625649
+        },
+        {
+          "feature": "employment_type_Salaried",
+          "importance": 0.058647330760554534,
+          "signed": -0.679942501657253
+        },
+        {
+          "feature": "past_delinquencies",
+          "importance": 0.05695083686323357,
+          "signed": 0.6602737752270551
+        },
+        {
+          "feature": "credit_utilization",
+          "importance": 0.049825420554299935,
+          "signed": 0.5776634786011713
+        },
+        {
+          "feature": "loan_term_months",
+          "importance": 0.044520910815914985,
+          "signed": -0.5161643178583164
+        },
+        {
+          "feature": "employment_type_Self-employed",
+          "importance": 0.04189732763329222,
+          "signed": -0.4857471498582641
+        },
+        {
+          "feature": "income",
+          "importance": 0.040762750951018084,
+          "signed": -0.47259315124207596
+        },
+        {
+          "feature": "home_ownership_Own",
+          "importance": 0.038443228439093105,
+          "signed": -0.4457011866981525
+        },
+        {
+          "feature": "installment_to_income",
+          "importance": 0.03761070637992422,
+          "signed": -0.4360491339234528
+        },
+        {
+          "feature": "employment_type_Retired",
+          "importance": 0.036026432523658176,
+          "signed": -0.41768145861461786
+        },
+        {
+          "feature": "loan_to_income",
+          "importance": 0.03273766306102693,
+          "signed": 0.37955228705989985
+        },
+        {
+          "feature": "age_group_Young",
+          "importance": 0.03257423248600057,
+          "signed": -0.3776575138010042
+        },
+        {
+          "feature": "loan_purpose_Medical",
+          "importance": 0.02927766879071065,
+          "signed": -0.3394379778599842
+        }
+      ]
+    },
+    "Decision Tree": {
+      "file": "decision_tree.joblib",
+      "metrics": {
+        "accuracy": 0.9233333333333333,
+        "precision": 0.5630252100840336,
+        "recall": 0.6261682242990654,
+        "f1": 0.5929203539823009,
+        "roc_auc": 0.8762216654838351,
+        "pr_auc": 0.49305116433818846,
+        "confusion_matrix": [
+          [
+            1041,
+            52
+          ],
+          [
+            40,
+            67
+          ]
+        ]
+      },
+      "cv_roc_auc": 0.8450965609765806,
+      "best_params": {},
+      "importance": [
+        {
+          "feature": "installment_to_income",
+          "importance": 0.562893180107376,
+          "signed": 0.5628931801073761
+        },
+        {
+          "feature": "employment_type_Unemployed",
+          "importance": 0.14761349129916493,
+          "signed": 0.14761349129916496
+        },
+        {
+          "feature": "past_delinquencies",
+          "importance": 0.12749756008341126,
+          "signed": 0.1274975600834113
+        },
+        {
+          "feature": "debt_to_income",
+          "importance": 0.06734948491040457,
+          "signed": 0.06734948491040459
+        },
+        {
+          "feature": "credit_utilization",
+          "importance": 0.04861134124684483,
+          "signed": 0.048611341246844846
+        },
+        {
+          "feature": "credit_history_years",
+          "importance": 0.016363361876912164,
+          "signed": 0.016363361876912168
+        },
+        {
+          "feature": "existing_monthly_debt",
+          "importance": 0.012453972017462669,
+          "signed": 0.012453972017462673
+        },
+        {
+          "feature": "loan_purpose_Personal",
+          "importance": 0.004902472046536681,
+          "signed": 0.004902472046536682
+        },
+        {
+          "feature": "delinq_per_year",
+          "importance": 0.0038287181621549805,
+          "signed": 0.0038287181621549813
+        },
+        {
+          "feature": "loan_amount",
+          "importance": 0.0026727285623593853,
+          "signed": 0.0026727285623593857
+        },
+        {
+          "feature": "home_ownership_Own",
+          "importance": 0.0024754432711972273,
+          "signed": 0.002475443271197228
+        },
+        {
+          "feature": "loan_term_months",
+          "importance": 0.0014928504735782443,
+          "signed": 0.0014928504735782448
+        },
+        {
+          "feature": "employment_type_Salaried",
+          "importance": 0.0011254457241771352,
+          "signed": 0.0011254457241771355
+        },
+        {
+          "feature": "loan_purpose_Debt consolidation",
+          "importance": 0.000719950218419844,
+          "signed": 0.0007199502184198441
+        },
+        {
+          "feature": "age",
+          "importance": 0.0,
+          "signed": 0.0
+        }
+      ]
+    },
+    "Gradient Boosting": {
+      "file": "gradient_boosting.joblib",
+      "metrics": {
+        "accuracy": 0.9383333333333334,
+        "precision": 0.6813186813186813,
+        "recall": 0.5794392523364486,
+        "f1": 0.6262626262626263,
+        "roc_auc": 0.9090730305854589,
+        "pr_auc": 0.6578491922266367,
+        "confusion_matrix": [
+          [
+            1064,
+            29
+          ],
+          [
+            45,
+            62
+          ]
+        ]
+      },
+      "cv_roc_auc": 0.9038165078669433,
+      "best_params": {},
+      "importance": [
+        {
+          "feature": "debt_to_income",
+          "importance": 0.24484256315264263,
+          "signed": 0.24484256315264263
+        },
+        {
+          "feature": "loan_to_income",
+          "importance": 0.14513673758897705,
+          "signed": 0.14513673758897705
+        },
+        {
+          "feature": "installment_to_income",
+          "importance": 0.1293115073261149,
+          "signed": 0.1293115073261149
+        },
+        {
+          "feature": "past_delinquencies",
+          "importance": 0.07220635873841202,
+          "signed": 0.07220635873841202
+        },
+        {
+          "feature": "employment_type_Unemployed",
+          "importance": 0.0595962104885745,
+          "signed": 0.0595962104885745
+        },
+        {
+          "feature": "employment_type_Salaried",
+          "importance": 0.046591474997108945,
+          "signed": 0.046591474997108945
+        },
+        {
+          "feature": "credit_utilization",
+          "importance": 0.04601169102680978,
+          "signed": 0.04601169102680978
+        },
+        {
+          "feature": "loan_term_months",
+          "importance": 0.04276022130136247,
+          "signed": 0.04276022130136247
+        },
+        {
+          "feature": "home_ownership_Rent",
+          "importance": 0.025443739799317914,
+          "signed": 0.025443739799317914
+        },
+        {
+          "feature": "loan_amount",
+          "importance": 0.01823351735248613,
+          "signed": 0.01823351735248613
+        },
+        {
+          "feature": "credit_history_years",
+          "importance": 0.018025101959601244,
+          "signed": 0.018025101959601244
+        },
+        {
+          "feature": "home_ownership_Own",
+          "importance": 0.0174050702928531,
+          "signed": 0.0174050702928531
+        },
+        {
+          "feature": "delinq_per_year",
+          "importance": 0.01664909100321392,
+          "signed": 0.01664909100321392
+        },
+        {
+          "feature": "monthly_installment",
+          "importance": 0.013702442055786518,
+          "signed": 0.013702442055786518
+        },
+        {
+          "feature": "loan_purpose_Debt consolidation",
+          "importance": 0.013231180619697193,
+          "signed": 0.013231180619697193
+        }
+      ]
+    }
+  }
+}
